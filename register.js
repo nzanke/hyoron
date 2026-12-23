@@ -2,7 +2,7 @@
 let D=await loadData(),editing=null,auto='';
 const F=k=>$('f-'+k),S={k:'web',c:new Set(),del:new Set()},max=20;let shown=max;
 const say=(x,bad)=>{$('msg').textContent=x;$('msg').classList.toggle('warn',!!bad)};
-const why=e=>e.status===401?'鍵が正しくないか、期限が切れています。下の「鍵の設定」で入れ直してください。':e.status===403||e.status===404?'この鍵には hyoron への書き込みの許可がありません。鍵の対象に hyoron を足してください。':'保存できませんでした（'+e.message+'）。入力はそのまま残っています。';
+const why=e=>e.status===401?'鍵が正しくないか、期限が切れています。下の「鍵の設定」で入れ直してください。':e.status===403||e.status===404?'この鍵には hyoron への書き込みの許可がありません。鍵の対象が hyoron、Contents が Read and write になっているか確かめてください。':'保存できませんでした（'+e.message+'）。入力はそのまま残っています。';
 const names=()=>[...new Set(F('a').value.split(/[、,，;；\n]/).map(cleanName).filter(Boolean))];
 // 漢字・かなの間の空白は取る（「東 浩紀」と「東浩紀」を別人にしない）
 function cleanName(s){return s.normalize('NFKC').trim().replace(/\s+/g,' ').replace(/([^\x00-\x7f]) (?=[^\x00-\x7f])/g,'$1')}
@@ -102,7 +102,7 @@ async function keycheck(){
  if(!token()){$('kst').textContent='鍵がまだ入っていません。登録するには鍵が必要です。';$('keybox').open=true;return}
  try{const r=await(await gh('')).json();if(!r.permissions?.push)throw Object.assign(new Error(),{status:403});$('kst').textContent='この端末には鍵が入っています。登録できます。'}
  catch(e){$('kst').textContent=why(e);$('keybox').open=true}}
-$('keysave').onclick=async()=>{const v=$('key').value.trim();if(!v)return;localStorage.setItem('gh-token',v);$('key').value='';await keycheck();try{D=(await readRepo()).data;cats();list()}catch{}};
+$('keysave').onclick=async()=>{const v=$('key').value.trim();if(!v)return;localStorage.setItem('hyoron-token',v);$('key').value='';await keycheck();try{D=(await readRepo()).data;cats();list()}catch{}};
 
 /* ---- ブックマークレット：開いている記事の題名などを拾って、この画面に渡す ---- */
 const bm=function(R){const q=(s,a)=>{const e=document.querySelector(s);return e?(a?e.getAttribute(a):e.textContent)||'':''};let a='',d='',t='';

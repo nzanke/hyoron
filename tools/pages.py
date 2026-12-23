@@ -35,7 +35,7 @@ BODY={
 <p><a class="bm" id="bm" href="#">評論に登録</a></p>
 <p>このボタンをブックマークバーへドラッグしておくと、記事を開いた状態で押すだけで、題名・著者・発表日・媒体名が入った登録画面が開きます。URLを貼る方法は外部の読み取りサービスを使うため1日25回ほどが上限ですが、こちらに上限はありません。</p><p class="hint warn" id="bmnote"></p></details>
 <details class="fbox" id="keybox"><summary>鍵の設定</summary><p id="kst">確認しています…</p>
-<p>鍵は GitHub に記事を保存するための許可証です。この端末のブラウザにだけ残り、ほかの自作サイトと共通です。</p>
+<p>鍵は GitHub に記事を保存するための許可証です。この端末のブラウザにだけ残ります。このサイト専用で、ほかの自作サイトの鍵には影響しません。</p>
 <div class="act"><input type="password" id="key" placeholder="GitHub の鍵" aria-label="GitHub の鍵" autocomplete="off"><button type="button" class="sbtn" id="keysave">鍵を入れる</button></div></details>
 <div class="lhead"><h2>登録済みの記事</h2><input type="search" id="fq" placeholder="題名・著者などで探す" aria-label="登録済みの記事を探す"><button type="button" class="sbtn warn" id="del" hidden></button></div>
 <div class="edit"><ul class="ulist" id="done"></ul></div><p class="empty" id="none" hidden></p><button class="more" id="more" type="button" hidden>さらに表示</button>'''),

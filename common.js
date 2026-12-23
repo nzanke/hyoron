@@ -9,7 +9,7 @@ const isWeb=u=>/^https?:\/\//.test(u||'');
 const TYPE={web:'ネット記事',blog:'個人ブログ・note',print:'雑誌・書籍'};
 const authorUrl=n=>'authors.html#a='+encodeURIComponent(n);
 // 記事：id・t題名・a著者[]・cカテゴリ[]・d発表日・k種類・m媒体・v号/ページ・p出版社・uURL・s対象[]・r登録日時
-const token=()=>{try{return localStorage.getItem('gh-token')||''}catch{return''}};
+const token=()=>{try{return localStorage.getItem('hyoron-token')||''}catch{return''}};
 async function gh(path,o={}){
  const r=await fetch(API+path,{...o,cache:'no-store',headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github+json',...(o.headers||{})}});
  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}
