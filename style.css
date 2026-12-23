@@ -209,7 +209,7 @@ a.ep:hover{color:var(--accent)}
 .top{margin-bottom:12px;padding:10px 0}
 .top .head{display:grid;grid-template-columns:auto 1fr auto;gap:0 20px;align-items:center;padding:0}
 .sitename{line-height:32px}
-.pages{display:inline-grid;grid-template-columns:repeat(4,1fr);justify-self:start;gap:2px;padding:3px;border-radius:8px;background:#0c2a23}
+.pages{display:inline-grid;grid-template-columns:repeat(3,1fr);justify-self:start;gap:2px;padding:3px;border-radius:8px;background:#0c2a23}
 .pages a{display:grid;place-items:center;min-width:78px;height:28px;padding:0 10px;border-radius:6px;color:var(--onmain2);text-decoration:none;font-size:13px;line-height:1;white-space:nowrap}
 .pages a:hover{color:var(--onmain)}
 .pages a[aria-current]{background:var(--onmain);color:var(--main);font-weight:700}
@@ -263,14 +263,8 @@ input[type=checkbox]{width:14px;height:14px;margin:0;accent-color:var(--main)}
 .fbox{border:1px solid var(--line);background:var(--box);padding:8px 10px;margin:0 0 8px}
 select,.fbox input[type=text],.fbox input[type=url],.fbox input[type=password]{border:1px solid var(--line);border-radius:3px;background:#fff;padding:3px 6px;min-width:0}
 .res{font-size:12px;margin:0 0 4px}
-/* 著者別 */
-.alist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-width:1px 0 0 1px;background:var(--box);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.alist a{display:flex;gap:6px;justify-content:space-between;padding:4px 8px;border:1px solid var(--line);border-width:0 1px 1px 0;text-decoration:none;color:var(--accent);line-height:18px;height:100%}
-.alist a:hover{background:var(--pale)}
-.alist a>span:first-child{overflow-wrap:anywhere}
-.alist .n{font:11px/18px "BIZ UDGothic",monospace;color:var(--muted);white-space:nowrap}
-.ahead{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;flex-wrap:wrap}
-.ahead h2{font-size:16px;margin:0}.ahead span{font-size:11px;color:var(--muted)}.ahead a{margin-left:auto;font-size:11px}
+/* 著者の評論リスト */
+.aname{font-size:16px;line-height:1.4;margin:0;overflow-wrap:anywhere}
 /* 登録 */
 .form{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 10px;align-items:start}
 .form>label,.form>b{font-size:12px;font-weight:700;line-height:28px;color:var(--headfg)}
@@ -317,7 +311,6 @@ select,.fbox input[type=text],.fbox input[type=url],.fbox input[type=password]{b
   .un{white-space:normal;display:-webkit-box;-webkit-line-clamp:3}
   .ur>:first-child{padding:6px 0 0 5px;align-items:flex-start}
   .ur .sn>span{display:none}
-  .alist{grid-template-columns:1fr 1fr}
   .form{grid-template-columns:minmax(0,1fr);gap:2px}.form>label,.form>b{margin-top:6px;line-height:20px}
   .fil{grid-template-columns:minmax(0,1fr);gap:2px}
   .edit .ur,.edit .uh{grid-template-columns:28px 32px minmax(0,1fr) 40px}.edit .au{display:none}

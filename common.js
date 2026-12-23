@@ -1,4 +1,4 @@
-// 4ページ共通：データの読み込み・一覧表・小物
+// 全ページ共通：データの読み込み・一覧表・小物
 const $=s=>document.getElementById(s),REPO='nzanke/hyoron',FILE='data.json',API='https://api.github.com/repos/'+REPO;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const chip=(x,on,f,n)=>{const b=el('button','chip'+(on?' on':''),x);b.type='button';b.setAttribute('aria-pressed',!!on);if(n!=null)b.append(el('span','n',n));b.onclick=f;return b};
