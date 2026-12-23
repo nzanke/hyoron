@@ -40,7 +40,7 @@ BODY={
 <div class="lhead"><h2>登録済みの記事</h2><p class="count" id="count"></p><input type="search" id="fq" placeholder="題名・著者などで探す" aria-label="登録済みの記事を探す"><button type="button" class="sbtn warn" id="del" hidden></button></div>
 <div class="edit"><ul class="ulist" id="done"></ul></div><p class="empty" id="none" hidden></p><button class="more" id="more" type="button" hidden>さらに表示</button>'''),
 }
-F='https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap'
+F='https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap'
 for k,(t,top,main) in BODY.items():
     nav=''.join(f'<a href="{u}"'+(' aria-current="page"' if n==k else '')+f'>{x}</a>' for u,x,n in NAV)
     title='評論まとめ' if k=='index' else t+'｜評論まとめ'
@@ -48,7 +48,7 @@ for k,(t,top,main) in BODY.items():
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="ネット・雑誌・書籍の評論を、時期・カテゴリ・著者から探せる一覧">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{F}"><link rel="stylesheet" href="{V('style.css')}"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{V('style.css')}"><link rel="stylesheet" href="{F}" media="print" onload="this.media='all'"><script>window.DATA=fetch("data/data.json",{{cache:"no-cache"}});DATA.catch(()=>{{}})</script></head>
 <body{' class="x-au"' if k=='authors' else ''}><div class="wrap">
 <div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ">{nav}</nav>{ABOUT}</header></div>
 <main>

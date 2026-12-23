@@ -17,10 +17,14 @@ async function gh(path,o={}){
 async function readRepo(){ // 保存直後の内容を GitHub から直接読む
  const f=(await(await gh('/contents/data')).json()).find(x=>x.name===FILE);
  return{sha:f.sha,data:await(await gh('/git/blobs/'+f.sha,{headers:{Accept:'application/vnd.github.raw+json'}})).json()}}
+// 表示に使うのは公開中の data.json。この端末で保存した直後だけ、公開に反映されるまで手元の控えを使う（at＝保存日時で新しい方）
+const keep=d=>{try{localStorage.setItem('hyoron-saved',JSON.stringify(d))}catch{}};
 async function loadData(){
- // 鍵のある端末では、公開の反映（1分ほど）を待たずに最新を出す
- if(token())try{return(await readRepo()).data}catch{}
- return(await fetch('data/'+FILE,{cache:'no-cache'})).json()}
+ let mine=null;try{mine=JSON.parse(localStorage.getItem('hyoron-saved'))}catch{}
+ let site=null;try{site=await(await(window.DATA||fetch('data/'+FILE,{cache:'no-cache'}))).json()}catch(e){if(!mine)throw e}
+ if(mine&&(!site||(mine.at||'')>(site.at||'')))return mine;
+ if(mine)localStorage.removeItem('hyoron-saved');
+ return site}
 const newest=(a,b)=>(b.d||'').localeCompare(a.d||'')||(b.r||'').localeCompare(a.r||'');
 const BOOK='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5C6.500 2.500 4 2.300 1.500 2.700v9.800c2.500-.4 5-.2 6.500.8 1.500-1 4-1.200 6.500-.8V2.700C12 2.300 9.500 2.500 8 3.500zm0 0v9.800" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const paper=w=>w.k==='print'?`『${w.m}』${w.v||''}${w.p?(w.v?'、':'')+w.p:''}`:'';

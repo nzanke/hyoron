@@ -56,11 +56,11 @@ async function commit(change,message){
  if(!token()){const e=new Error('鍵なし');e.status=401;$('keybox').open=true;throw e}
  busy=true;$('save').disabled=true;
  try{for(let i=0;;i++){
-  const{sha,data}=await readRepo();change(data);
-  const text='{\n"cats":'+JSON.stringify(data.cats)+',\n"yomi":'+JSON.stringify(data.yomi)+',\n"articles":[\n'+data.articles.map(x=>JSON.stringify(x)).join(',\n')+'\n]}\n';
+  const{sha,data}=await readRepo();change(data);data.at=new Date().toISOString();
+  const text='{\n"at":'+JSON.stringify(data.at)+',\n"cats":'+JSON.stringify(data.cats)+',\n"yomi":'+JSON.stringify(data.yomi)+',\n"articles":[\n'+data.articles.map(x=>JSON.stringify(x)).join(',\n')+'\n]}\n';
   const by=new TextEncoder().encode(text);let b='';for(let j=0;j<by.length;j+=8192)b+=String.fromCharCode(...by.subarray(j,j+8192));
   const me={name:'nzanke',email:'nzanke@users.noreply.github.com'};
-  try{await gh('/contents/data/'+FILE,{method:'PUT',body:JSON.stringify({message,content:btoa(b),sha,author:me,committer:me})});D=data;lists();return}
+  try{await gh('/contents/data/'+FILE,{method:'PUT',body:JSON.stringify({message,content:btoa(b),sha,author:me,committer:me})});D=data;keep(data);lists();return}
   catch(e){if(![409,422].includes(e.status)||i>2)throw e}}}
  finally{busy=false;$('save').disabled=false}}
 $('form').onsubmit=async ev=>{
