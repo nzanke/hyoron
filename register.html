@@ -2,15 +2,15 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>記事登録｜評論まとめ</title><meta name="description" content="ネット・雑誌・書籍の評論を、時期・カテゴリ・著者から探せる一覧">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="style.css?v=b2bc9d27a9"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="style.css?v=7fd55b9173"></head>
 <body><div class="wrap">
-<div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ"><a href="./">一覧</a><a href="search.html">検索</a><a href="authors.html">著者別</a><a href="register.html" aria-current="page">記事登録</a></nav><div class="cbar"><p class="count" id="count" aria-live="polite"></p><details class="about"><summary><span class="qi">?</span>このサイトについて</summary><div class="aboutbox"><p class="abh">このサイトについて</p>
+<div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ"><a href="./">一覧</a><a href="search.html">検索</a><a href="authors.html">著者別</a><a href="register.html" aria-current="page">記事登録</a></nav><details class="about"><summary><span class="qi">?</span><span class="qt">このサイトについて</span></summary><div class="aboutbox"><p class="abh">このサイトについて</p>
 <p>ネットの記事・個人ブログ・雑誌や書籍に載った評論を、分野を問わず集めた一覧です。題名を押すと元の記事が開きます。</p>
 <p><b>発表</b>：評論が発表された日です。論じている作品の公開時期ではありません。日や月がわからないものは年だけを出しています。</p>
 <p><b>対象</b>：その評論が論じている作品や人物です。</p>
-<p>表の見出し「媒体」「著者」「発表」を押すと並び替え、もう一度押すと逆順になります。</p></div></details></div></header>
-</div>
+<p>表の見出し「媒体」「著者」「発表」を押すと並び替え、もう一度押すと逆順になります。</p></div></details></header></div>
 <main>
+
 <form class="fbox" id="form" autocomplete="off"><h2 id="ftitle">記事を登録</h2>
 <div class="form">
 <b>種類</b><div class="chips" id="kinds"></div>
@@ -32,7 +32,7 @@
 <details class="fbox" id="keybox"><summary>鍵の設定</summary><p id="kst">確認しています…</p>
 <p>鍵は GitHub に記事を保存するための許可証です。この端末のブラウザにだけ残ります。このサイト専用で、ほかの自作サイトの鍵には影響しません。</p>
 <div class="act"><input type="password" id="key" placeholder="GitHub の鍵" aria-label="GitHub の鍵" autocomplete="off"><button type="button" class="sbtn" id="keysave">鍵を入れる</button></div></details>
-<div class="lhead"><h2>登録済みの記事</h2><input type="search" id="fq" placeholder="題名・著者などで探す" aria-label="登録済みの記事を探す"><button type="button" class="sbtn warn" id="del" hidden></button></div>
+<div class="lhead"><h2>登録済みの記事</h2><p class="count" id="count"></p><input type="search" id="fq" placeholder="題名・著者などで探す" aria-label="登録済みの記事を探す"><button type="button" class="sbtn warn" id="del" hidden></button></div>
 <div class="edit"><ul class="ulist" id="done"></ul></div><p class="empty" id="none" hidden></p><button class="more" id="more" type="button" hidden>さらに表示</button>
 </main>
-</div><script src="common.js?v=19cdee443e"></script><script src="register.js?v=ea1c093a71"></script></body></html>
+</div><script src="common.js?v=c2667af01e"></script><script src="register.js?v=ea1c093a71"></script></body></html>

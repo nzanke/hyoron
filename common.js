@@ -58,8 +58,13 @@ function table(box,opt={}){
   ul.replaceChildren(...L.slice(0,T.max).map(row))}
  box.replaceChildren(h,ul,em,more);
  return{show(L,msg){T.list=L;T.max=200;em.replaceChildren(msg||'当てはまる記事はありません。');draw()}}}
-const tabs=(box,L)=>box.replaceChildren(...L.map(([x,n,on,f])=>{const b=el('button',on?'on':'',x);b.type='button';b.setAttribute('aria-pressed',on);b.append(el('span','n',n.toLocaleString()));b.onclick=f;return b}));
-const seen=box=>{const b=box.querySelector('.on');if(b)box.scrollLeft+=b.getBoundingClientRect().right+30>box.getBoundingClientRect().right?b.getBoundingClientRect().right+30-box.getBoundingClientRect().right:0};
+// 絞り込み：全ページ共通のボタンと枠。lines＝[見出し, ボタン[]]、on＝[効いている条件の名前, 外す処理]
+function filter(lines,on,clear){
+ const box=el('div','fil');lines.forEach(([n,C])=>{if(!C.length)return;const d=el('div','chips');d.append(...C);box.append(el('b','',n),d)});
+ const p=$('panel'),y=p.scrollTop;p.replaceChildren(box);p.scrollTop=y;
+ $('fn').textContent=on.length||'';$('fbtn').classList.toggle('on',on.length>0);$('now').hidden=!on.length;
+ $('now').replaceChildren(...on.map(([x,f])=>chip(x+' ×',0,f)),...(on.length>1?[chip('すべて外す',0,clear)]:[]));
+ $('fbtn').onclick=()=>{const o=p.hidden;p.hidden=!o;$('fbtn').setAttribute('aria-expanded',o)}}
 const hashGet=()=>new URLSearchParams(location.hash.slice(1));
 const hashSet=o=>{const p=new URLSearchParams();Object.entries(o).forEach(([k,v])=>v&&p.set(k,v));history.replaceState(null,'',p+''?'#'+p:location.pathname+location.search)};
 const tally=(L,f)=>{const c=new Map();L.forEach(w=>f(w).forEach(x=>c.set(x,(c.get(x)||0)+1)));return c};

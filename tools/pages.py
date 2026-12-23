@@ -4,18 +4,19 @@ R=pathlib.Path(__file__).resolve().parent.parent
 V=lambda f:f+'?v='+hashlib.sha1((R/f).read_bytes()).hexdigest()[:10]
 NAV=[('./','一覧','index'),('search.html','検索','search'),('authors.html','著者別','authors'),('register.html','記事登録','register')]
 FUN='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M1.5 3h13M4 8h8M6.5 13h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>'
-ABOUT='''<details class="about"><summary><span class="qi">?</span>このサイトについて</summary><div class="aboutbox"><p class="abh">このサイトについて</p>
+ABOUT='''<details class="about"><summary><span class="qi">?</span><span class="qt">このサイトについて</span></summary><div class="aboutbox"><p class="abh">このサイトについて</p>
 <p>ネットの記事・個人ブログ・雑誌や書籍に載った評論を、分野を問わず集めた一覧です。題名を押すと元の記事が開きます。</p>
 <p><b>発表</b>：評論が発表された日です。論じている作品の公開時期ではありません。日や月がわからないものは年だけを出しています。</p>
 <p><b>対象</b>：その評論が論じている作品や人物です。</p>
 <p>表の見出し「媒体」「著者」「発表」を押すと並び替え、もう一度押すと逆順になります。</p></div></details>'''
+def bar(ph=''): # ヘッダーの下の道具の段：検索欄（あるページだけ）・件数・絞り込み
+    q=f'<input type="search" id="q" placeholder="{ph}" aria-label="{ph}">' if ph else ''
+    return f'<div class="tools{" hasq" if ph else ""}">{q}<p class="count" id="count" aria-live="polite"></p><button type="button" id="fbtn" class="fbtn" aria-expanded="false" aria-controls="panel">{FUN}<span>絞り込み</span><b id="fn"></b></button></div>\n<div id="panel" class="sitepanel" hidden></div>\n<div id="now" class="siterow" hidden></div>'
 BODY={
-'index':('評論一覧','<div class="yrow"><nav class="seg" id="seg" aria-label="発表された時期"></nav><button type="button" id="fbtn" class="sitebtn" aria-expanded="false" aria-controls="panel">'+FUN+'<span>絞り込み</span><b id="fn"></b></button></div>',
-'<nav id="sub" aria-label="カテゴリ"></nav>\n<div id="panel" class="sitepanel" hidden></div>\n<div id="now" class="siterow" hidden></div>\n<div id="list"></div>'),
-'search':('評論検索','<div class="sbar"><input type="search" id="q" placeholder="題名・著者・対象・媒体で検索" aria-label="検索する言葉"></div>',
-'<div class="fbox fil"><b>検索する欄</b><div class="scope" id="in"></div><b>カテゴリ</b><div class="chips" id="cat"></div><b>種類</b><div class="chips" id="kind"></div><b>発表年</b><div><select id="from" aria-label="発表年のはじめ"></select> から <select id="to" aria-label="発表年のおわり"></select> まで</div></div>\n<div id="list"></div>'),
-'authors':('著者別','<div class="sbar" id="qrow"><input type="search" id="q" placeholder="著者の名前・よみで探す" aria-label="著者の名前・よみで探す"></div>',
-'<div id="all"><nav id="gsub" class="subnav" aria-label="五十音"></nav><div class="siterow" id="sort"></div><ul class="alist" id="alist"></ul><p class="empty" id="aempty" hidden></p></div>\n<div id="one" hidden><div class="ahead"><h2 id="name"></h2><span id="yomi"></span><a href="authors.html#">著者の一覧へ</a></div><nav id="csub" class="subnav" aria-label="カテゴリ"></nav><div id="list"></div></div>'),
+'index':('評論一覧',bar(),'<div id="list"></div>'),
+'search':('評論検索',bar('題名・著者・対象・媒体で検索'),'<div id="list"></div>'),
+'authors':('著者別',bar('著者の名前・よみで探す'),
+'<div id="all"><ul class="alist" id="alist"></ul><p class="empty" id="aempty" hidden></p></div>\n<div id="one" hidden><div class="ahead"><h2 id="name"></h2><span id="yomi"></span><a href="authors.html#">著者の一覧へ</a></div><div id="list"></div></div>'),
 'register':('記事登録','','''<form class="fbox" id="form" autocomplete="off"><h2 id="ftitle">記事を登録</h2>
 <div class="form">
 <b>種類</b><div class="chips" id="kinds"></div>
@@ -37,7 +38,7 @@ BODY={
 <details class="fbox" id="keybox"><summary>鍵の設定</summary><p id="kst">確認しています…</p>
 <p>鍵は GitHub に記事を保存するための許可証です。この端末のブラウザにだけ残ります。このサイト専用で、ほかの自作サイトの鍵には影響しません。</p>
 <div class="act"><input type="password" id="key" placeholder="GitHub の鍵" aria-label="GitHub の鍵" autocomplete="off"><button type="button" class="sbtn" id="keysave">鍵を入れる</button></div></details>
-<div class="lhead"><h2>登録済みの記事</h2><input type="search" id="fq" placeholder="題名・著者などで探す" aria-label="登録済みの記事を探す"><button type="button" class="sbtn warn" id="del" hidden></button></div>
+<div class="lhead"><h2>登録済みの記事</h2><p class="count" id="count"></p><input type="search" id="fq" placeholder="題名・著者などで探す" aria-label="登録済みの記事を探す"><button type="button" class="sbtn warn" id="del" hidden></button></div>
 <div class="edit"><ul class="ulist" id="done"></ul></div><p class="empty" id="none" hidden></p><button class="more" id="more" type="button" hidden>さらに表示</button>'''),
 }
 F='https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap'
@@ -50,9 +51,9 @@ for k,(t,top,main) in BODY.items():
 <title>{title}</title><meta name="description" content="ネット・雑誌・書籍の評論を、時期・カテゴリ・著者から探せる一覧">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{F}"><link rel="stylesheet" href="{V('style.css')}"></head>
 <body><div class="wrap">
-<div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ">{nav}</nav><div class="cbar"><p class="count" id="count" aria-live="polite"></p>{ABOUT}</div></header>
-{top}</div>
+<div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ">{nav}</nav>{ABOUT}</header></div>
 <main>
+{top}
 {main}
 </main>
 </div><script src="{V('common.js')}"></script><script src="{V(k+'.js')}"></script></body></html>
