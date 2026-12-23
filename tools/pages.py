@@ -41,19 +41,19 @@ BODY={
 <div class="edit"><ul class="ulist" id="done"></ul></div><p class="empty" id="none" hidden></p><button class="more" id="more" type="button" hidden>さらに表示</button>'''),
 }
 F='https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap'
+# どのHTMLも中身は同じ（全画面のひな形とプログラム入り）。どの画面を出すかは、URLを見て common.js が決める
+TITLE=lambda k,t:'評論まとめ' if k=='index' else t+'｜評論まとめ'
+nav=''.join(f'<a href="{u}">{x}</a>' for u,x,n in NAV)
+views='\n'.join(f'<template id="v-{k}" data-title="{TITLE(k,t)}">\n{top}\n{main}\n</template>' for k,(t,top,main) in BODY.items())
 for k,(t,top,main) in BODY.items():
-    nav=''.join(f'<a href="{u}"'+(' aria-current="page"' if n==k else '')+f'>{x}</a>' for u,x,n in NAV)
-    title='評論まとめ' if k=='index' else t+'｜評論まとめ'
     (R/(k+'.html')).write_text(f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="ネット・雑誌・書籍の評論を、時期・カテゴリ・著者から探せる一覧">
+<title>{TITLE(k,t)}</title><meta name="description" content="ネット・雑誌・書籍の評論を、時期・カテゴリ・著者から探せる一覧">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><style>{T('style.css')}</style><link rel="stylesheet" href="{F}" media="print" onload="this.media='all'"><script>window.DATA=fetch("data/data.json",{{cache:"no-cache"}});DATA.catch(()=>{{}})</script></head>
-<body{' class="x-au"' if k=='authors' else ''}><div class="wrap">
+<body><div class="wrap">
 <div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ">{nav}</nav>{ABOUT}</header></div>
-<main>
-{top}
-{main}
-</main>
-</div><script>{T('common.js')}</script><script>{T(k+'.js')}</script></body></html>
+<main></main>
+{views}
+</div><script>{T('common.js')}{''.join(T(n+'.js') for n in BODY)}show(0)</script></body></html>
 ''')

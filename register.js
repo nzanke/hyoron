@@ -1,5 +1,5 @@
-(async()=>{
-let D=await loadData(true),editing=null,auto='';
+VIEW.register=async($,live)=>{
+let D=await loadData(),editing=null,auto='';
 const F=k=>$('f-'+k),S={k:'web',c:new Set(),del:new Set()},max=20;let shown=max;
 const say=(x,bad)=>{$('msg').textContent=x;$('msg').classList.toggle('warn',!!bad)};
 const why=e=>e.status===401?'鍵が正しくないか、期限が切れています。下の「鍵の設定」で入れ直してください。':e.status===403||e.status===404?'この鍵には hyoron への書き込みの許可がありません。鍵の対象が hyoron、Contents が Read and write になっているか確かめてください。':'保存できませんでした（'+e.message+'）。入力はそのまま残っています。';
@@ -17,7 +17,7 @@ const BLOG=/(^|\.)(note\.com|hatenablog\.(com|jp)|hatenadiary\.(com|jp|org)|hate
 const tidy=u=>{try{const x=new URL(u);[...x.searchParams.keys()].forEach(k=>/^(utm_.*|fbclid|gclid)$/.test(k)&&x.searchParams.delete(k));return x.href}catch{return u}};
 /* ---- 入力欄 ---- */
 function kinds(){$('kinds').replaceChildren(...Object.keys(TYPE).map(k=>chip(TYPE[k],S.k===k,()=>{S.k=k;kinds()})));
- const p=S.k==='print';document.querySelectorAll('.pr').forEach(e=>e.hidden=!p);$('l-m').textContent=p?'誌名・書名':S.k==='blog'?'ブログ名':'媒体名';$('l-u').textContent=p?'URL（あれば）':'URL'}
+ const p=S.k==='print';$('form').querySelectorAll('.pr').forEach(e=>e.hidden=!p);$('l-m').textContent=p?'誌名・書名':S.k==='blog'?'ブログ名':'媒体名';$('l-u').textContent=p?'URL（あれば）':'URL'}
 function cats(){$('cats').replaceChildren(...D.cats.map(c=>chip(c,S.c.has(c),()=>{S.c.has(c)?S.c.delete(c):S.c.add(c);cats()})));}
 function yomis(){
  const keep={};$('yomis').querySelectorAll('input').forEach(i=>keep[i.dataset.n]=i.value);
@@ -102,7 +102,7 @@ async function keycheck(){
  if(!token()){$('kst').textContent='鍵がまだ入っていません。登録するには鍵が必要です。';$('keybox').open=true;return}
  try{const r=await(await gh('')).json();if(!r.permissions?.push)throw Object.assign(new Error(),{status:403});$('kst').textContent='この端末には鍵が入っています。登録できます。'}
  catch(e){$('kst').textContent=why(e);$('keybox').open=true}}
-$('keysave').onclick=async()=>{const v=$('key').value.trim();if(!v)return;localStorage.setItem('hyoron-token',v);$('key').value='';await keycheck();try{D=(await readRepo()).data;cats();list()}catch{}};
+$('keysave').onclick=async()=>{const v=$('key').value.trim();if(!v)return;localStorage.setItem('hyoron-token',v);$('key').value='';await keycheck();try{D=(await readRepo()).data;keep(D);cats();list()}catch{}};
 
 /* ---- ブックマークレット：開いている記事の題名などを拾って、この画面に渡す ---- */
 const bm=function(R){const q=(s,a)=>{const e=document.querySelector(s);return e?(a?e.getAttribute(a):e.textContent)||'':''};let a='',d='',t='';
@@ -115,5 +115,6 @@ $('bm').onclick=e=>{e.preventDefault();$('bmnote').textContent='押すのでは�
 function fromBm(){const b=hashGet().get('b');if(!b)return;history.replaceState(null,'',location.pathname);try{const o=JSON.parse(b),s=x=>String(x||'').slice(0,500);clear();F('u').value=auto=s(o.u);S.k=BLOG.test(host(auto))?'blog':'web';kinds();if(!dup())put({u:auto,t:s(o.t),m:s(o.m),a:s(o.a),d:jst(s(o.d))})}catch{}}
 
 F('u').onchange=fetchMeta;F('u').onpaste=()=>setTimeout(fetchMeta);F('u').oninput=dup;F('a').oninput=()=>{hints();yomis()};
+onData=()=>{if(D!==MEM&&!busy){D=MEM;lists();cats();list()}};
 kinds();cats();lists();hints();yomis();list();fromBm();addEventListener('hashchange',fromBm);keycheck();
-})().catch(fail);
+};

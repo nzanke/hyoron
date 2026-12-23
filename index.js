@@ -1,4 +1,4 @@
-(async()=>{
+VIEW.index=async($,live)=>{
 const D=await loadData(),A=D.articles,T=table($('list'),{yomi:D.yomi}),Y=new Date().getFullYear();
 const S={y:'',mo:'',c:new Set(),k:new Set(),m:new Set()};
 function fromHash(){const h=hashGet();S.y=h.get('y')||'';S.mo=h.get('mo')||'';S.c=new Set((h.get('c')||'').split('|').filter(Boolean));S.k=new Set((h.get('k')||'').split('|').filter(Boolean));S.m=new Set((h.get('m')||'').split('|').filter(Boolean))}
@@ -25,6 +25,5 @@ function draw(){
  $('count').textContent=L.length.toLocaleString()+'件';
  if(A.length)T.show(L);else{const a=el('a','','記事登録');a.href='register.html';const s=el('span','','まだ記事がありません。');s.append(a,'から追加できます。');T.show([],s)}
 }
-addEventListener('hashchange',()=>{fromHash();draw()});
 fromHash();draw();
-})().catch(fail);
+};

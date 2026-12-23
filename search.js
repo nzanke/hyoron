@@ -1,4 +1,4 @@
-(async()=>{
+VIEW.search=async($,live)=>{
 const D=await loadData(),A=D.articles,T=table($('list'),{yomi:D.yomi});
 const IN={t:['題名',w=>w.t],a:['著者',w=>w.a.concat(w.a.map(x=>D.yomi[x]||'')).join(' ')],s:['対象',w=>(w.s||[]).join(' ')],m:['媒体',w=>[w.m,w.v,w.p].join(' ')]};
 A.forEach(w=>{w.x={};for(const k in IN)w.x[k]=nk(IN[k][1](w)).replace(/\s/g,'')});
@@ -19,7 +19,6 @@ function draw(){
  const L=!any?[]:A.filter(w=>{const y=(w.d||'').slice(0,4);return W.every(x=>[...S.in].some(k=>w.x[k].includes(x)))&&(!S.c.size||w.c.some(c=>S.c.has(c)))&&(!S.k.size||S.k.has(w.k))&&(!f||y>=f)&&(!t||y&&y<=t)});
  $('count').textContent=any?L.length.toLocaleString()+'件':`全${A.length.toLocaleString()}件`;
  T.show(L,any?'当てはまる記事はありません。':'言葉を入れるか、条件を選ぶと結果が出ます。空白で区切ると、すべてを含む記事を探します。')}
-let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,120)};
-addEventListener('hashchange',()=>{fromHash();draw()});
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>live()&&draw(),120)};
 fromHash();draw();if(!matchMedia('(max-width:600px)').matches)$('q').focus();
-})().catch(fail);
+};
