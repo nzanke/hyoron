@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>評論検索｜評論まとめ</title><meta name="description" content="ネット・雑誌・書籍の評論を、時期・カテゴリ・著者から探せる一覧">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="style.css?v=b2bc9d27a9"></head>
+<body><div class="wrap">
+<div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ"><a href="./">一覧</a><a href="search.html" aria-current="page">検索</a><a href="authors.html">著者別</a><a href="register.html">記事登録</a></nav><div class="cbar"><p class="count" id="count" aria-live="polite"></p><details class="about"><summary><span class="qi">?</span>このサイトについて</summary><div class="aboutbox"><p class="abh">このサイトについて</p>
+<p>ネットの記事・個人ブログ・雑誌や書籍に載った評論を、分野を問わず集めた一覧です。題名を押すと元の記事が開きます。</p>
+<p><b>発表</b>：評論が発表された日です。論じている作品の公開時期ではありません。日や月がわからないものは年だけを出しています。</p>
+<p><b>対象</b>：その評論が論じている作品や人物です。</p>
+<p>表の見出し「媒体」「著者」「発表」を押すと並び替え、もう一度押すと逆順になります。</p></div></details></div></header>
+<div class="sbar"><input type="search" id="q" placeholder="題名・著者・対象・媒体で検索" aria-label="検索する言葉"></div></div>
+<main>
+<div class="fbox fil"><b>検索する欄</b><div class="scope" id="in"></div><b>カテゴリ</b><div class="chips" id="cat"></div><b>種類</b><div class="chips" id="kind"></div><b>発表年</b><div><select id="from" aria-label="発表年のはじめ"></select> から <select id="to" aria-label="発表年のおわり"></select> まで</div></div>
+<div id="list"></div>
+</main>
+</div><script src="common.js?v=d3b89830e7"></script><script src="search.js?v=dad9b6a278"></script></body></html>
