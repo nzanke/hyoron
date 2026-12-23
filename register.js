@@ -1,5 +1,5 @@
 (async()=>{
-let D=await loadData(),editing=null,auto='';
+let D=await loadData(true),editing=null,auto='';
 const F=k=>$('f-'+k),S={k:'web',c:new Set(),del:new Set()},max=20;let shown=max;
 const say=(x,bad)=>{$('msg').textContent=x;$('msg').classList.toggle('warn',!!bad)};
 const why=e=>e.status===401?'鍵が正しくないか、期限が切れています。下の「鍵の設定」で入れ直してください。':e.status===403||e.status===404?'この鍵には hyoron への書き込みの許可がありません。鍵の対象が hyoron、Contents が Read and write になっているか確かめてください。':'保存できませんでした（'+e.message+'）。入力はそのまま残っています。';

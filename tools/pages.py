@@ -1,7 +1,7 @@
-# 各ページのHTMLを書き出す。CSS・JSには中身から作った版（?v=）を付け、直したらすぐ新しいものが読まれるようにする
-import hashlib,pathlib
+# 各ページのHTMLを書き出す。CSS・JSはHTMLの中に入れる（通信の往復を減らし、古いCSS・JSが残る問題もなくす）。直したら必ずこれを動かす
+import pathlib
 R=pathlib.Path(__file__).resolve().parent.parent
-V=lambda f:f+'?v='+hashlib.sha1((R/f).read_bytes()).hexdigest()[:10]
+T=lambda f:(R/f).read_text().replace('</script','<\\/script')
 NAV=[('./','一覧','index'),('search.html','検索','search'),('register.html','記事登録','register')]
 FUN='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M1.5 3h13M4 8h8M6.5 13h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>'
 ABOUT='''<details class="about"><summary><span class="qi">?</span><span class="qt">このサイトについて</span></summary><div class="aboutbox"><p class="abh">このサイトについて</p>
@@ -48,12 +48,12 @@ for k,(t,top,main) in BODY.items():
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="ネット・雑誌・書籍の評論を、時期・カテゴリ・著者から探せる一覧">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{V('style.css')}"><link rel="stylesheet" href="{F}" media="print" onload="this.media='all'"><script>window.DATA=fetch("data/data.json",{{cache:"no-cache"}});DATA.catch(()=>{{}})</script></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><style>{T('style.css')}</style><link rel="stylesheet" href="{F}" media="print" onload="this.media='all'"><script>window.DATA=fetch("data/data.json",{{cache:"no-cache"}});DATA.catch(()=>{{}})</script></head>
 <body{' class="x-au"' if k=='authors' else ''}><div class="wrap">
 <div class="top"><header class="head"><h1 class="sitename"><a href="./">評論まとめ</a></h1><nav class="pages" aria-label="ページ">{nav}</nav>{ABOUT}</header></div>
 <main>
 {top}
 {main}
 </main>
-</div><script src="{V('common.js')}"></script><script src="{V(k+'.js')}"></script></body></html>
+</div><script>{T('common.js')}</script><script>{T(k+'.js')}</script></body></html>
 ''')

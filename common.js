@@ -17,14 +17,19 @@ async function gh(path,o={}){
 async function readRepo(){ // 保存直後の内容を GitHub から直接読む
  const f=(await(await gh('/contents/data')).json()).find(x=>x.name===FILE);
  return{sha:f.sha,data:await(await gh('/git/blobs/'+f.sha,{headers:{Accept:'application/vnd.github.raw+json'}})).json()}}
-// 表示に使うのは公開中の data.json。この端末で保存した直後だけ、公開に反映されるまで手元の控えを使う（at＝保存日時で新しい方）
+// 端末に残した控えですぐ描き、裏で公開中の data.json を確かめる。新しい方は at（保存日時）で決める。
+// data.json を手で直すときは at も進めること（進めないと、控えのある端末に出ない）
 const keep=d=>{try{localStorage.setItem('hyoron-saved',JSON.stringify(d))}catch{}};
-async function loadData(){
- let mine=null;try{mine=JSON.parse(localStorage.getItem('hyoron-saved'))}catch{}
- let site=null;try{site=await(await(window.DATA||fetch('data/'+FILE,{cache:'no-cache'}))).json()}catch(e){if(!mine)throw e}
- if(mine&&(!site||(mine.at||'')>(site.at||'')))return mine;
- if(mine)localStorage.removeItem('hyoron-saved');
- return site}
+const kept=()=>{try{return JSON.parse(localStorage.getItem('hyoron-saved'))}catch{return null}};
+const newer=(a,b)=>(a?.at||'')>(b?.at||'');
+async function loadData(wait){ // wait＝控えで済ませず確かめてから返す（登録ページ用）
+ const mine=kept(),site=(window.DATA||fetch('data/'+FILE,{cache:'no-cache'})).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+ if(!mine||wait){let d=null;try{d=await site}catch(e){if(!mine)throw e}
+  if(!d||newer(mine,d))return mine;keep(d);return d}
+ site.then(d=>{if(newer(d,mine)&&newer(d,kept())){keep(d);location.reload()}}).catch(()=>{});
+ // 裏で用意されたあとに登録や削除があったら、開いた瞬間に作り直す
+ if(document.prerendering)document.addEventListener('prerenderingchange',()=>{if(newer(kept(),mine))location.reload()},{once:true});
+ return mine}
 const newest=(a,b)=>(b.d||'').localeCompare(a.d||'')||(b.r||'').localeCompare(a.r||'');
 const BOOK='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5C6.500 2.500 4 2.300 1.500 2.700v9.800c2.500-.4 5-.2 6.500.8 1.500-1 4-1.200 6.500-.8V2.700C12 2.300 9.500 2.500 8 3.500zm0 0v9.800" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const paper=w=>w.k==='print'?`『${w.m}』${w.v||''}${w.p?(w.v?'、':'')+w.p:''}`:'';
@@ -73,3 +78,9 @@ const hashGet=()=>new URLSearchParams(location.hash.slice(1));
 const hashSet=o=>{const p=new URLSearchParams();Object.entries(o).forEach(([k,v])=>v&&p.set(k,v));history.replaceState(null,'',p+''?'#'+p:location.pathname+location.search)};
 const tally=(L,f)=>{const c=new Map();L.forEach(w=>f(w).forEach(x=>c.set(x,(c.get(x)||0)+1)));return c};
 const fail=e=>{const m=document.querySelector('main');m.prepend(el('p','empty','データを読み込めませんでした。少し待ってから開き直してください。'));console.error(e)};
+// 中身が出て手が空いてから、次に開きそうなページをブラウザに裏で用意させる（Chrome など。対応しないブラウザでは何も起きない）
+addEventListener('load',()=>setTimeout(()=>{
+ if(document.prerendering||!HTMLScriptElement.supports?.('speculationrules'))return;
+ const s=el('script');s.type='speculationrules';
+ s.textContent=JSON.stringify({prerender:[{urls:['./','search.html'].filter(u=>new URL(u,location).pathname!==location.pathname),eagerness:'immediate'},{where:{href_matches:['./authors.html*','./register.html*']},eagerness:'moderate'}]});
+ document.head.append(s)},300));
