@@ -24,7 +24,7 @@ function draw(){
  filter(lines,[...[...S.c].map(c=>[c,()=>tog(S.c,c)]).filter(()=>S.c.size>1),...(S.y?[[yn(S.y),()=>go({y:'',mo:''})]]:[]),...(S.mo?[[+S.mo+'月',()=>go({mo:''})]]:[]),...[...S.k].map(k=>[TYPE[k]||k,()=>tog(S.k,k)]),...[...S.m].map(m=>[m,()=>tog(S.m,m)])],()=>{if(S.c.size>1)S.c.clear();S.k.clear();S.m.clear();go({y:'',mo:''})});
  $('count').textContent=L.length.toLocaleString()+'件';
  const cat=S.c.size===1?[...S.c][0]:'',sd=el('li','side');nav(S.c.size>1?null:cat);
- $('title').textContent=(cat?cat+'の':'')+({p:'人気',d:'新着'}[SORT]||'')+'評論'+(SORT in{p:1,d:1}?'':'（'+SORTS[SORT]+'）');
+ $('title').textContent=(cat?cat+'の':'')+(SORT==='d'?'新着評論':'評論（'+SORTS[SORT]+'）');
  sd.append(el('h3','','発表年'),...[...all].sort((a,b)=>parseInt(b)-parseInt(a)||(a.endsWith('s')?1:-1)).slice(0,6).map(y=>{const b=el('button',dec===y?'on':'',yn(y));b.type='button';b.append(el('span','n',(by.get(y)||0)+'件'));b.onclick=()=>go({y:dec===y?'':y,mo:''});return b}));
  if(A.length)T.show(L,'',{cat,side:sd});else{const a=el('a','','記事登録');a.href='register.html';const s=el('span','','まだ記事がありません。');s.append(a,'から追加できます。');T.show([],s)}
 }

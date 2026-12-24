@@ -6,7 +6,6 @@ ABOUT='''<details class="about"><summary>このサイトについて</summary><d
 <p>ネットの記事・個人ブログ・雑誌や書籍に載った評論を、分野を問わず集めた一覧です。題名を押すと元の記事が開きます。</p>
 <p><b>発表</b>：評論が発表された日です。論じている作品の公開時期ではありません。日や月がわからないものは年だけを出しています。</p>
 <p><b>対象</b>：その評論が論じている作品や人物です。</p>
-<p><b>users</b>：はてなブックマークでその記事をブックマークしている人の数です。「人気」はこの数の多い順、「新着」は発表日の新しい順です。</p>
 <p>著者名を押すと、その著者の評論だけの一覧が開きます。著者順などの並び替えは「絞り込み」の中にあります。</p></div></details>'''
 FUN='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M1.5 3h13M4 8h8M6.5 13h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>'
 LENS='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.500 1.500a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM10.200 10.200l4.300 4.300" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'
@@ -49,8 +48,7 @@ SEARCH=lambda c,i:f'<form class="sform {c}" role="search"><input type="search" n
 G=lambda p:f'<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="{p}"/></svg>'
 LAY=''.join(f'<button type="button" data-l="{k}" aria-label="{n}で表示" title="{n}">{G(p)}</button>' for k,n,p in [
  ('tile','タイル','M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z'),
- ('list','リスト','M1 2h5v5H1zM9 1h10v2H9zM9 5h10v2H9zM1 12h5v5H1zM9 11h10v2H9zM9 15h10v2H9z'),
- ('head','見出しだけ','M1 2h3v3H1zM7 2.500h12v2H7zM1 8.500h3v3H1zM7 9h12v2H7zM1 15h3v3H1zM7 15.500h12v2H7z')])
+ ('list','リスト','M1 2h5v5H1zM9 1h10v2H9zM9 5h10v2H9zM1 12h5v5H1zM9 11h10v2H9zM9 15h10v2H9z')])
 views='\n'.join(f'<template id="v-{k}" data-title="{TITLE(k,t)}">\n{top}\n{main}\n</template>' for k,(t,top,main) in BODY.items())
 for k,(t,top,main) in BODY.items():
     (R/(k+'.html')).write_text(f'''<!DOCTYPE html>
